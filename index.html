@@ -282,8 +282,10 @@ function tent(t){
   app.innerHTML = h;
   head(t.t, 'כל שורה היא משטח אחד', true, t.k);
 }
+var missingShown = '';
 function missing(){
   var ids = ALL.filter(function(id){ return st(id) === 2; });
+  missingShown = ids.join(' ');
   var h = '';
   if (!ids.length) h = '<div class="empty">אין מוצרים שסומנו כחסרים.</div>';
   else { h = '<div class="part">'; ids.forEach(function(id){ h += row(id, ITEM[id].place); }); h += '</div>'; }
@@ -315,6 +317,10 @@ function route(){
   window.scrollTo(0, 0);
 }
 function paint(){
+  if (view === 'missing') {   // the list itself changes when a mark changes
+    var want = ALL.filter(function(id){ return st(id) === 2; }).join(' ');
+    if (want !== missingShown) missing();
+  }
   var els = app.querySelectorAll('.it[data-id]'), i;
   for (i = 0; i < els.length; i++) { var s = st(els[i].dataset.id); els[i].classList.toggle('ok', s === 1); els[i].classList.toggle('miss', s === 2); }
   var tiles = app.querySelectorAll('[data-g]');
